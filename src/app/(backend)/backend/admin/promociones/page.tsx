@@ -1,5 +1,8 @@
 import Image from "next/image";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
+import { isVendedor } from "@/lib/admin/roles";
 import {
   archivePromotionAction,
   deletePromotionAction,
@@ -9,6 +12,9 @@ import { ActionForm } from "@/components/admin/action-form";
 import { PromoUploadForm } from "@/components/admin/promo-upload-form";
 
 export default async function AdminPromocionesPage() {
+  const session = await auth();
+  if (isVendedor(session?.user?.role)) redirect("/backend/admin/cotizaciones");
+
   const promos = await prisma.promotion.findMany({
     orderBy: [{ status: "asc" }, { sortOrder: "asc" }, { createdAt: "desc" }],
   });

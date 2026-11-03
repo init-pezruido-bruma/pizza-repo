@@ -10,8 +10,10 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { isVendedor } from "@/lib/admin/roles";
 
 type StepWhen = "always" | "quote" | "empty";
+type StepScope = "all" | "super" | "vendedor";
 
 type Step = {
   id: string;
@@ -24,9 +26,51 @@ type Step = {
   target?: string;
   fallbackTarget?: string;
   when: StepWhen;
+  /** Missing scope means super admin only. */
+  scope?: StepScope;
 };
 
 const STEPS: Step[] = [
+  {
+    id: "bienvenida-vendedor",
+    area: "Cotizaciones",
+    title: "Tu trabajo es dar seguimiento",
+    body: "Con el perfil de vendedor solo ves las cotizaciones y esta guía. Aquí llegan las personas que pidieron una fiesta o un evento y están esperando respuesta.",
+    points: [
+      "Revisa la bandeja cada vez que entres.",
+      "El seguimiento se hace por teléfono. El panel no llama solo ni arma el precio.",
+      "No hay otras secciones en tu menú. Promociones, correo y usuarios los ve un super admin.",
+    ],
+    path: "/backend/admin/cotizaciones",
+    target: "quote-intro",
+    when: "always",
+    scope: "vendedor",
+  },
+  {
+    id: "menu-vendedor",
+    area: "Menú",
+    title: "Lo que sí puedes usar",
+    body: "En la barra están Cotizaciones, Guía y Salir. En el celular, el menú abre las mismas opciones.",
+    points: [
+      "Cotizaciones es la bandeja. Es tu trabajo.",
+      "Guía vuelve a abrir este recorrido.",
+      "Salir cierra tu sesión. Úsalo al terminar, sobre todo si la computadora la comparte el equipo.",
+    ],
+    path: "/backend/admin/cotizaciones",
+    target: "admin-header",
+    when: "always",
+    scope: "vendedor",
+  },
+  {
+    id: "sesion-vendedor",
+    area: "Sesión",
+    title: "Confirma que la sesión es tuya",
+    body: "La franja gris muestra tu correo y el perfil Vendedor. Si no es el tuyo, pulsa Salir y entra con tu usuario.",
+    path: "/backend/admin/cotizaciones",
+    target: "admin-session",
+    when: "always",
+    scope: "vendedor",
+  },
   {
     id: "bienvenida",
     area: "Inicio",
@@ -110,6 +154,7 @@ const STEPS: Step[] = [
     path: "/backend/admin/cotizaciones",
     target: "quote-intro",
     when: "always",
+    scope: "all",
   },
   {
     id: "leida",
@@ -126,6 +171,7 @@ const STEPS: Step[] = [
     target: "quote-table",
     fallbackTarget: "quote-intro",
     when: "always",
+    scope: "all",
   },
   {
     id: "detalle",
@@ -143,6 +189,7 @@ const STEPS: Step[] = [
     path: "quote",
     target: "quote-detail",
     when: "quote",
+    scope: "all",
   },
   {
     id: "seguimiento",
@@ -159,6 +206,7 @@ const STEPS: Step[] = [
     path: "quote",
     target: "quote-detail",
     when: "quote",
+    scope: "all",
   },
   {
     id: "vacio",
@@ -174,6 +222,7 @@ const STEPS: Step[] = [
     path: "/backend/admin/cotizaciones",
     target: "quote-intro",
     when: "empty",
+    scope: "all",
   },
   {
     id: "promos",
@@ -270,6 +319,22 @@ const STEPS: Step[] = [
     target: "card-cotizaciones",
     when: "always",
   },
+  {
+    id: "rutina-vendedor",
+    area: "Tu turno",
+    title: "Qué hacer cada vez que entres",
+    body: "Puedes volver a abrir esta guía con el botón Guía de la barra.",
+    points: [
+      "Abre Cotizaciones y atiende las NEW: lee, llama y confirma fecha, personas y comentarios.",
+      "Deja anotado con tu encargado qué quedaste. El panel no guarda esa nota.",
+      "READ no significa que ya llamaste.",
+      "Pulsa Salir al terminar el turno.",
+    ],
+    path: "/backend/admin/cotizaciones",
+    target: "quote-intro",
+    when: "always",
+    scope: "vendedor",
+  },
 ];
 
 const GuideContext = createContext<{ start: () => void } | null>(null);
@@ -282,8 +347,12 @@ export function useAdminGuide() {
   return ctx;
 }
 
-function stepsFor(mode: "unknown" | "quote" | "empty") {
+function stepsFor(mode: "unknown" | "quote" | "empty", role: string) {
+  const vendedor = isVendedor(role);
   return STEPS.filter((step) => {
+    const scope = step.scope ?? "super";
+    const allowed = scope === "all" || (vendedor ? scope === "vendedor" : scope === "super");
+    if (!allowed) return false;
     if (step.when === "always") return true;
     return step.when === mode;
   });
@@ -299,16 +368,22 @@ function findQuotePath() {
   return `${path}?tour=1`;
 }
 
-export function AdminGuide({ children }: { children: React.ReactNode }) {
+export function AdminGuide({
+  role,
+  children,
+}: {
+  role: string;
+  children: React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const [stepId, setStepId] = useState(STEPS[0].id);
   const [mode, setMode] = useState<"unknown" | "quote" | "empty">("unknown");
 
   const start = useCallback(() => {
     setMode("unknown");
-    setStepId(STEPS[0].id);
+    setStepId(stepsFor("unknown", role)[0]?.id ?? STEPS[0].id);
     setOpen(true);
-  }, []);
+  }, [role]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -327,7 +402,7 @@ export function AdminGuide({ children }: { children: React.ReactNode }) {
     window.history.replaceState(null, "", path);
   }, [start]);
 
-  const list = stepsFor(mode);
+  const list = stepsFor(mode, role);
   const index = Math.max(0, list.findIndex((step) => step.id === stepId));
   const step = list[index] ?? list[0];
 
@@ -339,7 +414,7 @@ export function AdminGuide({ children }: { children: React.ReactNode }) {
           : "empty"
         : mode;
     if (nextMode !== mode) setMode(nextMode);
-    const visible = stepsFor(nextMode);
+    const visible = stepsFor(nextMode, role);
     const current = visible.findIndex((item) => item.id === step.id);
     const target = visible[current + dir];
     if (!target) {

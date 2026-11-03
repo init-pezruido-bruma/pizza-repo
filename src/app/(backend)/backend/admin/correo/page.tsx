@@ -1,9 +1,15 @@
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import { getMailSettings, isResendConfigured } from "@/lib/mail/send";
 import { updateMailSettingsAction } from "@/lib/admin/quote-actions";
+import { isVendedor } from "@/lib/admin/roles";
 import { ActionForm } from "@/components/admin/action-form";
 import { Button } from "@/components/ui/button";
 
 export default async function CorreoAdminPage() {
+  const session = await auth();
+  if (isVendedor(session?.user?.role)) redirect("/backend/admin/cotizaciones");
+
   const settings = await getMailSettings();
   const connected = isResendConfigured();
   let recipients: string[] = [];

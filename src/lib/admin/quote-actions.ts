@@ -2,20 +2,13 @@
 
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
-import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
+import { requireSuperAdmin, requireUser } from "@/lib/admin/access";
 import { asActionResult, fail, type ActionResult } from "@/lib/admin/action-result";
-
-async function requireAdmin() {
-  const session = await auth();
-  if (!session?.user?.id) {
-    throw new Error("Sesión expirada. Vuelve a entrar.");
-  }
-  return session;
-}
+import { parseAssignableRole, ROLE_VENDEDOR } from "@/lib/admin/roles";
 
 export async function markQuoteRead(id: string) {
-  await requireAdmin();
+  await requireUser();
   await prisma.quote.update({
     where: { id },
     data: { status: "READ" },
@@ -26,7 +19,7 @@ export async function markQuoteRead(id: string) {
 
 export async function updateMailSettingsAction(formData: FormData): Promise<ActionResult> {
   return asActionResult(async () => {
-    await requireAdmin();
+    await requireSuperAdmin();
     const fromEmail = String(formData.get("fromEmail") || "").trim();
     const fromName = String(formData.get("fromName") || "").trim();
     const recipientsRaw = String(formData.get("recipients") || "").trim();
@@ -60,16 +53,20 @@ export async function updateMailSettingsAction(formData: FormData): Promise<Acti
 
 export async function createAdminUserAction(formData: FormData): Promise<ActionResult> {
   try {
-    await requireAdmin();
+    await requireSuperAdmin();
     const { hash } = await import("bcryptjs");
     const email = String(formData.get("email") || "")
       .trim()
       .toLowerCase();
     const name = String(formData.get("name") || "").trim() || null;
     const password = String(formData.get("password") || "");
+    const role = parseAssignableRole(String(formData.get("role") || ""));
 
     if (!email || password.length < 8) {
       return fail("Email y contraseña (mín. 8) son requeridos.");
+    }
+    if (!role) {
+      return fail("Selecciona el tipo de perfil.");
     }
 
     await prisma.user.create({
@@ -77,7 +74,7 @@ export async function createAdminUserAction(formData: FormData): Promise<ActionR
         email,
         name,
         passwordHash: await hash(password, 12),
-        role: "ADMIN",
+        role,
       },
     });
 
@@ -91,9 +88,36 @@ export async function createAdminUserAction(formData: FormData): Promise<ActionR
   }
 }
 
+export async function updateUserRoleAction(formData: FormData): Promise<ActionResult> {
+  try {
+    await requireSuperAdmin();
+    const id = String(formData.get("id") || "");
+    const role = parseAssignableRole(String(formData.get("role") || ""));
+    if (!id || !role) return fail("Selecciona un perfil válido.");
+
+    if (role === ROLE_VENDEDOR) {
+      const otherSupers = await prisma.user.count({
+        where: {
+          id: { not: id },
+          role: { in: ["SUPER_ADMIN", "ADMIN"] },
+        },
+      });
+      if (otherSupers === 0) {
+        return fail("Tiene que quedar al menos un super admin.");
+      }
+    }
+
+    await prisma.user.update({ where: { id }, data: { role } });
+    revalidatePath("/backend/admin/usuarios");
+    return { ok: true };
+  } catch (e) {
+    return fail(e instanceof Error ? e.message : "No se pudo actualizar el perfil.");
+  }
+}
+
 export async function deleteAdminUserAction(formData: FormData): Promise<ActionResult> {
   return asActionResult(async () => {
-    const session = await requireAdmin();
+    const session = await requireSuperAdmin();
     const id = String(formData.get("id") || "");
     if (!id || id === session.user.id) {
       throw new Error("No puedes eliminar tu propio usuario.");

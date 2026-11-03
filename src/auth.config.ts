@@ -12,6 +12,12 @@ export const authConfig = {
   providers: [],
   trustHost: true,
   callbacks: {
+    session({ session, token }) {
+      if (session.user) {
+        session.user.role = typeof token.role === "string" && token.role ? token.role : "SUPER_ADMIN";
+      }
+      return session;
+    },
     authorized({ auth, request }) {
       const { pathname } = request.nextUrl;
       if (!pathname.startsWith("/backend/admin")) return true;

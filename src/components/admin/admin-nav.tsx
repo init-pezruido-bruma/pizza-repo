@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { CircleHelp, Menu, X } from "lucide-react";
 import { logoutAction } from "@/lib/admin/actions";
 import { useAdminGuide } from "@/components/admin/admin-guide";
+import { isVendedor, roleLabel } from "@/lib/admin/roles";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -21,10 +22,12 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function AdminNav({ email }: { email: string | null }) {
+export function AdminNav({ email, role }: { email: string | null; role: string }) {
   const pathname = usePathname();
   const { start } = useAdminGuide();
   const [open, setOpen] = useState(false);
+  const vendedor = isVendedor(role);
+  const links = vendedor ? nav.filter((item) => item.href === "/backend/admin/cotizaciones") : nav;
 
   function openGuide() {
     setOpen(false);
@@ -76,7 +79,7 @@ export function AdminNav({ email }: { email: string | null }) {
           </button>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Admin">
-          {nav.map((item) => (
+          {links.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -90,12 +93,14 @@ export function AdminNav({ email }: { email: string | null }) {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/backend"
-            className="inline-flex min-h-11 items-center rounded-full px-3 text-xs font-extrabold uppercase tracking-wide text-brand-ink/55 hover:text-brand-ink"
-          >
-            Hub
-          </Link>
+          {vendedor ? null : (
+            <Link
+              href="/backend"
+              className="inline-flex min-h-11 items-center rounded-full px-3 text-xs font-extrabold uppercase tracking-wide text-brand-ink/55 hover:text-brand-ink"
+            >
+              Hub
+            </Link>
+          )}
           <form action={logoutAction}>
             <button
               type="submit"
@@ -123,7 +128,7 @@ export function AdminNav({ email }: { email: string | null }) {
           data-tour="admin-session"
           className="truncate border-t border-black/5 bg-[#f8f9fc] px-4 py-2 text-xs font-semibold text-brand-ink/60 sm:px-8"
         >
-          Sesión: {email}
+          Sesión: {email} · {roleLabel(role)}
         </div>
       ) : null}
 
@@ -150,7 +155,7 @@ export function AdminNav({ email }: { email: string | null }) {
               </button>
             </div>
             <ul className="grid gap-1">
-              {nav.map((item) => (
+              {links.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -165,14 +170,16 @@ export function AdminNav({ email }: { email: string | null }) {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/backend"
-                  className="flex min-h-12 items-center rounded-2xl px-4 text-sm font-extrabold uppercase tracking-wide text-brand-ink/70"
-                >
-                  Hub
-                </Link>
-              </li>
+              {vendedor ? null : (
+                <li>
+                  <Link
+                    href="/backend"
+                    className="flex min-h-12 items-center rounded-2xl px-4 text-sm font-extrabold uppercase tracking-wide text-brand-ink/70"
+                  >
+                    Hub
+                  </Link>
+                </li>
+              )}
               <li>
                 <form action={logoutAction}>
                   <button

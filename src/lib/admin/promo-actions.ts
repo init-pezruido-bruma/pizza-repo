@@ -1,16 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
+import { requireSuperAdmin } from "@/lib/admin/access";
 import { asActionResult, type ActionResult } from "@/lib/admin/action-result";
 import { deletePromoImage, savePromoImage } from "@/lib/storage";
-
-async function requireAdmin() {
-  const session = await auth();
-  if (!session?.user?.id) throw new Error("Sesión expirada. Vuelve a entrar.");
-  return session;
-}
 
 function revalidatePromoPages() {
   revalidatePath("/backend/admin/promociones");
@@ -23,7 +17,7 @@ const MAX_BYTES = 4 * 1024 * 1024;
 
 export async function uploadPromotionAction(formData: FormData): Promise<ActionResult> {
   return asActionResult(async () => {
-    await requireAdmin();
+    await requireSuperAdmin();
 
     const file = formData.get("image");
     const title = String(formData.get("title") || "").trim() || null;
@@ -68,7 +62,7 @@ export async function uploadPromotionAction(formData: FormData): Promise<ActionR
 
 export async function publishPromotionAction(formData: FormData): Promise<ActionResult> {
   return asActionResult(async () => {
-    await requireAdmin();
+    await requireSuperAdmin();
     const id = String(formData.get("id") || "");
     if (!id) throw new Error("ID requerido");
 
@@ -86,7 +80,7 @@ export async function publishPromotionAction(formData: FormData): Promise<Action
 
 export async function archivePromotionAction(formData: FormData): Promise<ActionResult> {
   return asActionResult(async () => {
-    await requireAdmin();
+    await requireSuperAdmin();
     const id = String(formData.get("id") || "");
     if (!id) throw new Error("ID requerido");
 
@@ -103,7 +97,7 @@ export async function archivePromotionAction(formData: FormData): Promise<Action
 
 export async function deletePromotionAction(formData: FormData): Promise<ActionResult> {
   return asActionResult(async () => {
-    await requireAdmin();
+    await requireSuperAdmin();
     const id = String(formData.get("id") || "");
     if (!id) throw new Error("ID requerido");
 

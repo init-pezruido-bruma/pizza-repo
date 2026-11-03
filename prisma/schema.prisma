@@ -13,7 +13,7 @@ model User {
   email        String   @unique
   name         String?
   passwordHash String
-  role         String   @default("ADMIN")
+  role         String   @default("SUPER_ADMIN")
   createdAt    DateTime @default(now())
 }
 

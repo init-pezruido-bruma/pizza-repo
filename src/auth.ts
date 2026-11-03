@@ -34,6 +34,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           id: user.id,
           email: user.email,
           name: user.name ?? undefined,
+          role: user.role,
         };
       },
     }),
@@ -45,6 +46,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.sub = user.id;
         token.email = user.email;
         token.name = user.name;
+        token.role = user.role;
       }
       return token;
     },
@@ -53,6 +55,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.user.id = token.sub ?? "";
         session.user.email = (token.email as string) ?? "";
         session.user.name = (token.name as string) ?? null;
+        session.user.role =
+          typeof token.role === "string" && token.role ? token.role : "SUPER_ADMIN";
       }
       return session;
     },

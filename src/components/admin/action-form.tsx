@@ -10,11 +10,13 @@ export function ActionForm({
   action,
   success,
   className,
+  resetOnSuccess = true,
   children,
 }: {
   action: (formData: FormData) => Promise<ActionResult | void>;
   success?: string;
   className?: string;
+  resetOnSuccess?: boolean;
   children: React.ReactNode;
 }) {
   const router = useRouter();
@@ -34,7 +36,7 @@ export function ActionForm({
               return;
             }
             if (success) toast("success", success);
-            form.reset();
+            if (resetOnSuccess) form.reset();
             router.refresh();
           } catch {
             toast("error", "No se pudo completar. Intenta de nuevo.");

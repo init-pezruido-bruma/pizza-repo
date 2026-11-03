@@ -1,8 +1,21 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
+import { isVendedor } from "@/lib/admin/roles";
 import { isResendConfigured } from "@/lib/mail/send";
 
-export default async function AdminHomePage() {
+export default async function AdminHomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ guia?: string | string[] }>;
+}) {
+  const session = await auth();
+  if (isVendedor(session?.user?.role)) {
+    const query = await searchParams;
+    redirect(query.guia === "1" ? "/backend/admin/cotizaciones?guia=1" : "/backend/admin/cotizaciones");
+  }
+
   const [quoteCount, newCount, publishedPromos] = await Promise.all([
     prisma.quote.count(),
     prisma.quote.count({ where: { status: "NEW" } }),

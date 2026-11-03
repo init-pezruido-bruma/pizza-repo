@@ -21,8 +21,8 @@ async function main() {
 
   await prisma.user.upsert({
     where: { email },
-    update: { passwordHash, name, role: "ADMIN" },
-    create: { email, passwordHash, name, role: "ADMIN" },
+    update: { passwordHash, name, role: "SUPER_ADMIN" },
+    create: { email, passwordHash, name, role: "SUPER_ADMIN" },
   });
 
   await prisma.mailSettings.upsert({
