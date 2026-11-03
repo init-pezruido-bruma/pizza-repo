@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { requireSuperAdmin, requireUser } from "@/lib/admin/access";
 import { asActionResult, fail, type ActionResult } from "@/lib/admin/action-result";
 import { parseAssignableRole, ROLE_VENDEDOR } from "@/lib/admin/roles";
+import { isMarkableQuoteStatus } from "@/lib/admin/quote-status";
 
 export async function markQuoteRead(id: string) {
   await requireUser();
@@ -15,6 +16,23 @@ export async function markQuoteRead(id: string) {
   });
   revalidatePath("/backend/admin/cotizaciones");
   revalidatePath(`/backend/admin/cotizaciones/${id}`);
+}
+
+export async function updateQuoteStatusAction(formData: FormData): Promise<ActionResult> {
+  return asActionResult(async () => {
+    await requireUser();
+    const id = String(formData.get("id") || "").trim();
+    const status = String(formData.get("status") || "").trim();
+    if (!id || !isMarkableQuoteStatus(status)) {
+      throw new Error("Ese estado no se puede asignar.");
+    }
+    const existing = await prisma.quote.findUnique({ where: { id }, select: { id: true } });
+    if (!existing) throw new Error("No encontramos esa cotización.");
+    await prisma.quote.update({ where: { id }, data: { status } });
+    revalidatePath("/backend/admin");
+    revalidatePath("/backend/admin/cotizaciones");
+    revalidatePath(`/backend/admin/cotizaciones/${id}`);
+  });
 }
 
 export async function updateMailSettingsAction(formData: FormData): Promise<ActionResult> {

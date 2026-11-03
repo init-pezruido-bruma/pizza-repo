@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { QuoteStatusActions } from "@/components/admin/quote-status-actions";
+import { quoteStatusClass, quoteStatusLabel } from "@/lib/admin/quote-status";
 import { prisma } from "@/lib/db";
 
 type Props = {
@@ -37,7 +39,12 @@ export default async function CotizacionDetailPage({ params, searchParams }: Pro
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-[clamp(2rem,4vw,2.75rem)] font-black">Cotización</h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="font-display text-[clamp(2rem,4vw,2.75rem)] font-black">Cotización</h1>
+          <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide ${quoteStatusClass(quote.status)}`}>
+            {quoteStatusLabel(quote.status)}
+          </span>
+        </div>
         <Link
           href="/backend/admin/cotizaciones"
           className="text-sm font-extrabold uppercase tracking-wide text-brand-blue hover:underline"
@@ -59,6 +66,7 @@ export default async function CotizacionDetailPage({ params, searchParams }: Pro
             </div>
           ))}
         </dl>
+        {touring ? null : <QuoteStatusActions id={quote.id} status={quote.status} />}
       </div>
     </div>
   );
