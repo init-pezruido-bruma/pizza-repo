@@ -4,7 +4,7 @@ import { PageSection } from "@/components/layout/page-section";
 
 export const metadata: Metadata = {
   title: "Términos y condiciones",
-  description: "Términos y Condiciones de Incredible Pizza: uso del sitio, compras en línea, sucursal, promociones de noviembre 2026 e instalaciones.",
+  description: "Términos y Condiciones de Incredible Pizza: uso del sitio, compras en línea, sucursal, promociones de diciembre 2026 e instalaciones.",
   alternates: { canonical: "/terminos" },
   robots: { index: false, follow: true },
 };
@@ -18,7 +18,7 @@ export default function TerminosPage() {
         <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-red">Legal</p>
         <h1 className="mt-3 font-display text-[clamp(2.25rem,6vw,3.5rem)] font-black leading-[0.95] text-brand-ink">Términos y condiciones</h1>
         <p className="mt-4 text-sm leading-relaxed text-brand-ink/70 sm:text-base">Uso del sitio web, ventas en línea y en sucursal, y uso de las instalaciones · incrediblepizza.mx · Incredible Pizza / Incredible Food and Fun · Monterrey, Nuevo León</p>
-        <p className="mt-2 text-sm font-semibold text-brand-ink/70">Última actualización: noviembre de 2026</p>
+        <p className="mt-2 text-sm font-semibold text-brand-ink/70">Última actualización: diciembre de 2026</p>
         <div className="mt-8 space-y-4 text-base leading-relaxed text-brand-ink/80">
           <h2 className="pt-4 font-sans text-lg font-extrabold text-brand-ink">1. Aceptación de los Términos</h2>
           <p>El sitio de Internet localizado en incrediblepizza.mx (el “Sitio”) es operado por Operadora IPC de México, S.A. de C.V., RFC OIM060801GH5, con domicilio en Av. Lázaro Cárdenas No. 999, Col. Las Brisas, C.P. 64780, Monterrey, Nuevo León, México (“Incredible Pizza”), bajo licencia de America’s Incredible Pizza Company (“AIPC”). Incredible Pizza opera un restaurante de buffet y una zona de entretenimiento familiar con videojuegos y atracciones (el “Establecimiento”). Los presentes Términos y Condiciones rigen el uso del Sitio, las compras en línea, las compras en sucursal y el uso de las instalaciones del Establecimiento. Al acceder o utilizar el Sitio, realizar una compra o ingresar al Establecimiento, usted acepta los presentes Términos y Condiciones. Si no está de acuerdo con ellos, absténgase de utilizarlos.</p>
@@ -97,27 +97,32 @@ export default function TerminosPage() {
             <li>Las instalaciones cuentan con sistemas de videovigilancia para la seguridad de los visitantes (consulte nuestro Aviso de Privacidad).</li>
           </ul>
           <p>Derecho de admisión: Incredible Pizza se reserva el derecho de negar el acceso o retirar de sus instalaciones a cualquier persona que ponga en riesgo la integridad de los visitantes, del personal o de las instalaciones, o que infrinja las normas de seguridad o el presente reglamento o se niegue a acatarlos, sin que proceda reembolso alguno.</p>
-          <h2 className="pt-4 font-sans text-lg font-extrabold text-brand-ink">8. Promociones Vigentes (noviembre 2026)</h2>
+          <h2 className="pt-4 font-sans text-lg font-extrabold text-brand-ink">8. Promociones Vigentes (diciembre 2026)</h2>
           <p>Salvo indicación expresa en contrario: las promociones no son acumulables entre sí ni con cupones o descuentos; son válidas únicamente al momento de ingresar; no son canjeables por dinero en efectivo; no incluyen el costo de la tarjeta física; los precios están sujetos a cambios sin previo aviso; y son exclusivas de Incredible Food and Fun, Monterrey, Nuevo León.</p>
           <h3 className="font-sans text-base font-extrabold text-brand-ink">8.1 A Comer y Jugar</h3>
-          <p>Válida de lunes a jueves, del 2 al 30 de noviembre de 2026. Incluye Bufet con Bebida + 1 hora Platino videojuegos: niño (de 0.95 m a 1.50 m) $399.00 y adulto $499.00. Un paquete por persona por día. No aplica de viernes a domingo, salvo durante el Buen Fin conforme a la sección 8.4.</p>
+          <p>Válida de lunes a jueves, del 1 al 17 de diciembre de 2026. Incluye Bufet con Bebida + 1 hora Platino videojuegos: niño (de 0.95 m a 1.50 m) $399.00 y adulto $499.00. Un paquete por persona por día. No aplica de viernes a domingo. Del 18 al 31 de diciembre la sustituye la promoción Vacaciones Navideñas (sección 8.4).</p>
           <h3 className="font-sans text-base font-extrabold text-brand-ink">8.2 Paquete Familiar</h3>
-          <p>Válido de lunes a jueves, del 2 al 30 de noviembre de 2026. Incluye Bufet con Bebida para 2 adultos y 2 niños (menores de 1.50 m), más 2 horas Platino videojuegos por cada niño, por $1,999.00. Los adultos no incluyen tiempo de juego. Las horas adicionales se adquieren por separado a precio regular. Niño de más de 1.50 m: $100.00 de excedente.</p>
+          <p>Válido de lunes a jueves, del 1 al 31 de diciembre de 2026. Incluye Bufet con Bebida para 2 adultos y 2 niños (menores de 1.50 m), más 2 horas Platino videojuegos por cada niño, por $1,999.00. Los adultos no incluyen tiempo de juego. Las horas adicionales se adquieren por separado a precio regular. Niño de más de 1.50 m: $100.00 de excedente.</p>
           <h3 className="font-sans text-base font-extrabold text-brand-ink">8.3 Segunda Hora Platino Videojuegos</h3>
-          <p>Válida todos los días de noviembre de 2026, incluido el Buen Fin. En la compra de cualquier paquete o combo que incluya 1 hora Platino videojuegos (A Comer y Jugar, Fin Increíble o Rusty’s Essential), la segunda hora tiene un costo de $199.00. Es ÚNICA por persona y válida únicamente en el primer acceso del día al Establecimiento; las horas posteriores se adquieren a precio regular.</p>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.4 Fin Increíble (Buen Fin, del 13 al 17 de noviembre)</h3>
-          <p>Del viernes 13 al martes 17 de noviembre de 2026, todos los días (incluidos sábado, domingo y el lunes 16): Bufet con Bebida + 1 hora Platino videojuegos por $399.00 niño (de 0.95 m a 1.50 m) y $499.00 adulto. Un paquete por persona por día. No acumulable con otras promociones o descuentos.</p>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.5 ¿Hoy es tu cumpleaños?</h3>
+          <p>Válida todos los días de diciembre de 2026. En la compra de cualquier paquete o combo que incluya 1 hora Platino videojuegos (A Comer y Jugar o Rusty’s Essential), la segunda hora tiene un costo de $199.00. Es ÚNICA por persona y válida únicamente en el primer acceso del día al Establecimiento; las horas posteriores se adquieren a precio regular. No es acumulable con la hora de cortesía del Juguetón Increíble (sección 8.5) en la misma visita.</p>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.4 Vacaciones Navideñas</h3>
+          <p>Válida todos los días de la semana, del 18 al 31 de diciembre de 2026 (excepto el 24 de diciembre, día en que el Establecimiento permanece cerrado, y sujeta a los horarios de temporada de la sección 8.8). Incluye Bufet con Bebida + 2 horas Platino videojuegos: niño (de 0.95 m a 1.50 m) $598.00 y adulto $698.00. Un paquete por persona por día. Las 2 horas forman parte del paquete, por lo que la Segunda Hora Platino Videojuegos (sección 8.3) no aplica a esta promoción; las horas adicionales se adquieren a precio regular. No es acumulable con otras promociones o descuentos.</p>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.5 Juguetón Increíble</h3>
+          <p>Del 1 al 8 de diciembre de 2026, todos los días: el cliente que done en taquilla un juguete nuevo (sin envolver) al momento de adquirir un consumo de acceso (Bufet con Bebida, paquete Rusty’s o A Comer y Jugar) recibirá 1 hora Platino videojuegos de cortesía, abonada a su tarjeta de juego. Un canje por persona por día. La hora de cortesía no es canjeable por dinero en efectivo ni acumulable con la Segunda Hora de la sección 8.3 en la misma visita. Incredible Pizza podrá rechazar juguetes usados, dañados o no aptos para menores. Los juguetes recibidos se entregan en donación a una casa hogar el 9 de diciembre de 2026.</p>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.6 ¿Hoy es tu cumpleaños?</h3>
           <p>Válida en la semana del cumpleaños: en la compra de 2 paquetes Rusty’s a precio regular al momento de ingresar, el festejado recibe gratis Bufet con bebida + 1 hora Platino videojuegos, 3 atracciones y 400 créditos. Se requiere identificación o acta que acredite la fecha. El tiempo Platino videojuegos no incluye Cranes, Tokens ni Golden Games. Vigencia: 31 de diciembre de 2026.</p>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.6 Planes de tienda en línea</h3>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.7 Planes de tienda en línea</h3>
           <ul className="list-disc space-y-2 pl-5">
             <li>Plan Pareja ($1,400.00): Bufet y bebida ilimitada para 2 personas, 2 horas Platino videojuegos y 4 atracciones por persona + 200 créditos cada uno.</li>
             <li>Plan Familiar ($2,499.00): Bufet y bebida ilimitada para 4 personas (2 niños y 2 adultos), 2 horas Platino videojuegos y 4 atracciones por niño + 200 créditos cada uno.</li>
             <li>Plan para 6 ($4,310.00): Bufet y bebida ilimitada para 6 personas, 2 horas Platino videojuegos y 4 atracciones por persona + 200 créditos cada uno.</li>
           </ul>
           <p>Los planes de tienda en línea no incluyen el costo del plástico, no son válidos con otras promociones y son exclusivos de la sucursal Monterrey, Nuevo León.</p>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.7 Fiestas y Eventos</h3>
-          <p>Las promociones y paquetes de fiestas y eventos (Riley, Rosie, Tiger, Fiesta Express, Fiesta Riley Navideña, promoción del Buen Fin en fiestas y 10% de descuento en invitados infantiles) se rigen por la sección 9 de los presentes Términos y Condiciones.</p>
+          <p>Regala Incredible: los planes de tienda en línea adquiridos del 1 al 31 de diciembre de 2026 podrán obsequiarse a un tercero. El beneficiario los canjea en taquilla presentando el código o QR de la compra, sin necesidad de que el comprador esté presente, y tendrán vigencia para su canje hasta el 31 de marzo de 2027. Conservan el mismo precio y contenido, se canjean en una sola visita y no son acumulables con otras promociones ni reembolsables en efectivo.</p>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.8 Horarios de temporada</h3>
+          <p>Jueves 3 de diciembre: apertura a las 3:00 pm. Sábado 5 de diciembre: cerrado al público por evento privado. Lunes 14 de diciembre: cierre a las 6:00 pm. Jueves 24 de diciembre: cerrado. Viernes 25 de diciembre: de 2:00 a 7:00 pm. Jueves 31 de diciembre: de 12:00 a 6:00 pm. Viernes 1 de enero de 2027: de 2:00 a 7:00 pm. Las promociones de lunes a jueves aplican durante el horario de apertura del día. Cualquier cambio se avisará en el Sitio y en redes sociales.</p>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">8.9 Fiestas y Eventos</h3>
+          <p>Las promociones y paquetes de fiestas y eventos se rigen por la sección 9 de los presentes Términos y Condiciones.</p>
           <h2 className="pt-4 font-sans text-lg font-extrabold text-brand-ink">9. Fiestas y Eventos</h2>
           <h3 className="font-sans text-base font-extrabold text-brand-ink">9.1 Condiciones generales de fiestas y eventos</h3>
           <p>Las siguientes condiciones aplican a todos los paquetes de fiesta y eventos, además de las condiciones particulares de cada paquete:</p>
@@ -131,33 +136,27 @@ export default function TerminosPage() {
           </ul>
           <h3 className="font-sans text-base font-extrabold text-brand-ink">9.2 Paquetes de Fiesta: Riley, Rosie y Tiger</h3>
           <p>Paquetes disponibles todo el año. Reserva mínima: Riley 12 personas · Rosie 12 personas · Tiger 15 personas. Los contenidos, precios e inclusiones vigentes de cada paquete se informan al momento de la cotización y reserva con el equipo de ventas de fiestas.</p>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.3 Promoción Buen Fin en fiestas: 35% de descuento en invitados infantiles (del 13 al 17 de noviembre)</h3>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.3 Fiesta Riley Navideña</h3>
           <ul className="list-disc space-y-2 pl-5">
-            <li>Válida únicamente reservando del viernes 13 al martes 17 de noviembre de 2026, para celebrar en cualquier fecha disponible hasta el 31 de diciembre de 2027.</li>
-            <li>El descuento del 35% aplica exclusivamente sobre los invitados infantiles de los Paquetes Riley, Rosie y Tiger. Adultos, invitados extra y servicios adicionales se cobran a precio de lista.</li>
-            <li>Requiere un apartado mínimo de $2,000.00 al momento de la reserva, no reembolsable. Válida únicamente para nuevos contratos. No es acumulable con la Fiesta Riley Navideña ni con la promoción de 10% de lunes a jueves.</li>
-          </ul>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.4 Fiesta Riley Navideña (noviembre)</h3>
-          <ul className="list-disc space-y-2 pl-5">
-            <li>Válida únicamente reservando del 1 al 30 de noviembre de 2026, para celebrar hasta el 31 de diciembre de 2026. Incluye una charola de dulces temáticos navideños; no incluye piñata.</li>
+            <li>Válida únicamente reservando del 1 de noviembre al 23 de diciembre de 2026, para celebrar hasta el 6 de enero de 2027. Incluye una charola de dulces temáticos navideños; no incluye piñata.</li>
             <li>Precio de $7,999.00 para fiestas celebradas de viernes a domingo y de $5,999.00 para fiestas celebradas de lunes a jueves. Reserva mínima de 12 personas. No acumulable con otras promociones.</li>
           </ul>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.5 Promoción 10% de descuento en invitados infantiles de lunes a jueves (Rosie y Tiger)</h3>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.4 Promoción 10% de descuento en invitados infantiles de lunes a jueves (Rosie y Tiger)</h3>
           <ul className="list-disc space-y-2 pl-5">
-            <li>Válida únicamente reservando del 1 al 30 de noviembre de 2026, para fiestas celebradas de lunes a jueves hasta el 31 de diciembre de 2026. Aplica exclusivamente sobre los invitados infantiles de los Paquetes Rosie y Tiger; no aplica al Paquete Riley. Solo nuevos contratos; no acumulable.</li>
+            <li>Válida únicamente reservando del 1 de noviembre al 31 de diciembre de 2026, para fiestas celebradas de lunes a jueves hasta el 31 de enero de 2027. Aplica exclusivamente sobre los invitados infantiles de los Paquetes Rosie y Tiger; no aplica al Paquete Riley. Solo nuevos contratos; no acumulable.</li>
           </ul>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.6 Fiesta Express</h3>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.5 Fiesta Express</h3>
           <ul className="list-disc space-y-2 pl-5">
             <li>Válida únicamente en taquilla, sin reserva anticipada. Incluye 5 niños menores de 1.50 m y 1 adulto, con buffet y bebida, más 5 recargas de 2 horas Platino videojuegos (una por niño). Persona extra: buffet y bebida a precio regular. Niño de más de 1.50 m: $100.00 de excedente por cada uno. No incluye plástico, reservado ni pastel. Vigencia: 31 de diciembre de 2026.</li>
           </ul>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.7 Promociones concluidas (solo se honran reservas realizadas dentro de su ventana)</h3>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.6 Promociones concluidas (solo se honran reservas realizadas dentro de su ventana)</h3>
           <ul className="list-disc space-y-2 pl-5">
-            <li>Promoción 20% en invitados infantiles (octubre): reservas del 1 al 31 de octubre de 2026, celebración de lunes a jueves hasta el 31 de diciembre de 2026. Fiesta Halloween Riley: reservas del 1 al 31 de octubre de 2026, celebración hasta el 31 de diciembre de 2026. Fiesta Mexicana Riley: reservas del 1 al 30 de septiembre de 2026, celebración hasta el 31 de diciembre de 2026. Ninguna está disponible para nuevas reservas.</li>
+            <li>Promoción Buen Fin (35% en invitados infantiles): reservas del 13 al 17 de noviembre de 2026, celebración hasta el 31 de diciembre de 2027, en los términos contratados. Promoción 20% en invitados infantiles (octubre): reservas del 1 al 31 de octubre de 2026, celebración de lunes a jueves hasta el 31 de diciembre de 2026. Fiesta Halloween Riley: reservas de octubre de 2026, celebración hasta el 31 de diciembre de 2026. Ninguna está disponible para nuevas reservas.</li>
           </ul>
-          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.8 Eventos (grupos, empresas e instituciones)</h3>
+          <h3 className="font-sans text-base font-extrabold text-brand-ink">9.7 Posadas y eventos (grupos, empresas e instituciones)</h3>
           <ul className="list-disc space-y-2 pl-5">
             <li>Válido para niños y adultos. Paquetes a partir de 15 personas: 10 personas con tarjeta de juego y 5 personas solo con buffet y bebida. Horarios sujetos a disponibilidad; la fecha del evento se confirma con el anticipo correspondiente.</li>
-            <li>Precios por persona de posadas y eventos de noviembre, válidos de lunes a jueves del 2 al 30 de noviembre de 2026: Bufet con Bebida $389.00 · Bufet con Bebida + 2 horas Platino videojuegos $699.00 · Bufet con Bebida + 3 horas Platino videojuegos $799.00 · hora adicional $125.00. Eventos en viernes, sábado o domingo: a cotización. No acumulables con otras promociones, cupones o descuentos.</li>
+            <li>Precios por persona de posadas y eventos de diciembre, válidos de lunes a jueves del 1 al 31 de diciembre de 2026: Bufet con Bebida $389.00 · Bufet con Bebida + 2 horas Platino videojuegos $699.00 · Bufet con Bebida + 3 horas Platino videojuegos $799.00 · hora adicional $125.00. Eventos en viernes, sábado o domingo: a cotización. No acumulables con otras promociones, cupones o descuentos.</li>
           </ul>
           <p>Cotizaciones y reservas de fiestas y eventos: contacto@incrediblepizza.mx o directamente en sucursal.</p>
           <h2 className="pt-4 font-sans text-lg font-extrabold text-brand-ink">10. Certificados Empresariales</h2>
@@ -178,7 +177,7 @@ export default function TerminosPage() {
           <p>Cualquier disputa que surja de estos Términos y Condiciones será resuelta exclusivamente ante los tribunales competentes de Monterrey, Nuevo León, México, conforme a la legislación mexicana aplicable, renunciando las partes a cualquier otro fuero que pudiera corresponderles.</p>
           <h2 className="pt-4 font-sans text-lg font-extrabold text-brand-ink">17. Modificaciones</h2>
           <p>Incredible Pizza se reserva el derecho de cambiar, modificar o remover total o parcialmente los presentes Términos y Condiciones en cualquier momento y sin previo aviso, bastando su sustitución o actualización en las plataformas de Incredible Pizza para que surtan efectos. Es responsabilidad del usuario consultarlos periódicamente; los Términos y Condiciones publicados en las plataformas de Incredible Pizza serán los que subsistan.</p>
-          <p className="pt-4 text-sm font-semibold text-brand-ink/70">Última actualización: noviembre de 2026.</p>
+          <p className="pt-4 text-sm font-semibold text-brand-ink/70">Última actualización: diciembre de 2026.</p>
         </div>
       </article>
     </PageSection>
