@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { HeroParallaxImage } from "@/components/ui/hero-parallax-image";
 import { Reveal } from "@/components/ui/reveal";
 import { HoursBanner } from "@/components/home/hours-banner";
+import { PrivateEventNotice } from "@/components/home/private-event-notice";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ const services = [
 export default function HomePage() {
   return (
     <>
+      <PrivateEventNotice />
       {/* 1. Hero — móvil: foto de fondo + gradiente + texto; desktop: split */}
       <section className="relative overflow-hidden bg-[#1a2b56]">
         <div className="relative grid lg:grid-cols-2 lg:items-stretch">
